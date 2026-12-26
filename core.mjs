@@ -25,7 +25,7 @@ export function validDraft(d) {
 }
 export function draftMessage(d) {
   if (!validDraft(d)||!d.fs) throw Error('invalid draft');
-  const lines=['Здравствуйте! '+(d.kind==='consultation'?'Хотелось бы получить бесплатную консультацию.':'Интересует дизайн-проект.'),'','Заявка '+d.fs,'FEROOM Studio'];
+  const lines=[d.fs,'Здравствуйте! '+(d.kind==='consultation'?'Хотелось бы получить бесплатную консультацию.':'Интересует дизайн-проект.'),'','FEROOM Studio'];
   if (d.kind==='quote') lines.push('Площадь: '+areaText(d.area)+' м²','Пакет: '+PACKAGES[d.package].name,'Предварительная стоимость: '+money(quote(d.area,d.package)));
   if (d.source==='threads') lines.push('Источник: Threads');
   return lines.join('\n');

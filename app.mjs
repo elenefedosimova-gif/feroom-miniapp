@@ -1,5 +1,5 @@
 import {API_BASE} from './config.mjs';
-import {FS,parseArea,areaText,quote,money,newRequestId,validDraft,draftMessage,validContacts,makeLinks,sourceFrom} from './core.mjs';
+import {FS,parseArea,areaText,quote,money,newRequestId,validDraft,draftMessage,validContacts,makeLinks,sourceFrom} from './core.mjs?v=5';
 
 const $=id=>document.getElementById(id);
 const el={area:$('area'),total:$('total'),packages:$('package-options'),prepare:$('prepare'),consult:$('consult'),calc:$('calculator'),handoff:$('handoff'),notice:$('mode-notice'),err:$('request-error'),cancel:$('cancel-pending'),whatsapp:$('whatsapp'),telegram:$('telegram'),status:$('handoff-status')};
@@ -69,7 +69,7 @@ async function allocate(kind){
 }
 function showHandoff(){
   if(!state?.fs||(!local&&!validContacts(contacts)))return;
-  const message=draftMessage(state);$('ticket').textContent=state.fs;$('message').textContent=message;
+  const message=draftMessage(state);$('ticket').textContent=state.fs;$('message').textContent=message.split('\n').slice(1).join('\n');
   $('handoff-title').textContent=state.kind==='consultation'?'Консультация':'Заявка подготовлена';
   el.status.hidden=true;
   if(local){el.whatsapp.href='#';el.telegram.href='#';}else{const links=makeLinks(contacts,message);el.whatsapp.href=links.wa;el.telegram.href=links.tg;}
