@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://telegram.org; style-src 'self'; connect-src 'self' https://*.workers.dev; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>FEROOM Studio — стоимость дизайн-проекта</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <div class="brand-name">FEROOM<span>.</span></div>
+      <div class="brand-sub">INTERIOR DESIGN STUDIO</div>
+    </header>
+    <div class="notice" id="mode-notice" hidden role="status"></div>
+    <section class="hero">
+      <h1>Рассчитать стоимость<br>дизайн-проекта</h1>
+      <p>Выберите пакет и узнайте предварительную стоимость для вашего помещения.</p>
+    </section>
+    <section class="calculator" id="calculator" aria-labelledby="calculation-title">
+      <h2 id="calculation-title" class="sr-only">Расчёт стоимости</h2>
+      <label for="area" class="field-label">Площадь помещения</label>
+      <div class="area-field">
+        <input id="area" type="text" inputmode="decimal" maxlength="8" placeholder="Напишите площадь" autocomplete="off" aria-describedby="area-hint area-error">
+        <span aria-hidden="true">м²</span>
+      </div>
+      <p class="help" id="area-hint">Например, 80 или 65,5</p>
+      <p class="error" id="area-error" hidden></p>
+
+      <fieldset id="package-options" class="packages">
+        <legend>Выберите пакет услуг</legend>
+        <label class="package"><input type="radio" name="package" value="e"><span class="package-body"><span class="package-top"><strong>Экспресс</strong><span>3 000 ₸/м²</span></span><span class="package-description">Полный комплект чертежей и визуализация.</span></span><span class="radio-mark" aria-hidden="true"></span></label>
+        <label class="package"><input type="radio" name="package" value="s" checked><span class="package-body"><span class="package-top"><strong>Стандарт</strong><span>5 000 ₸/м²</span></span><span class="package-description">Экспресс + ведомости материалов + техническое задание на изготовление мебели.</span></span><span class="radio-mark" aria-hidden="true"></span></label>
+        <label class="package"><input type="radio" name="package" value="u"><span class="package-body"><span class="package-top"><strong>Ультра</strong><span>7 500 ₸/м²</span></span><span class="package-description">Стандарт + комплектация + авторское сопровождение.</span></span><span class="radio-mark" aria-hidden="true"></span></label>
+      </fieldset>
+      <div class="total" aria-live="polite"><div class="total-label">Предварительная стоимость</div><output id="total" for="area">—</output><p>Точную стоимость уточним на консультации.</p></div>
+      <button id="prepare" class="button primary" type="button" disabled>Передать заявку</button>
+      <button id="consult" class="button secondary" type="button" disabled>Получить бесплатную консультацию</button>
+      <p id="request-error" class="error action-error" role="status" hidden></p>
+      <button id="cancel-pending" class="text-button" type="button" hidden>Начать новый расчёт</button>
+    </section>
+
+    <section id="handoff" class="handoff" hidden aria-labelledby="handoff-title">
+      <h2 id="handoff-title" tabindex="-1">Заявка подготовлена</h2>
+      <p>Выберите удобный мессенджер и отправьте готовое сообщение Елене.</p>
+      <div class="draft"><div id="ticket" class="ticket"></div><pre id="message"></pre></div>
+      <a id="whatsapp" class="button primary" rel="noopener noreferrer" target="_blank">Передать через WhatsApp</a>
+      <a id="telegram" class="button secondary" rel="noopener noreferrer" target="_blank">Нет WhatsApp? Передать через Telegram</a>
+      <p class="help handoff-help">В обоих мессенджерах номер одинаковый. Если заявку уже отправили, повторно отправлять её не нужно.</p>
+      <p id="handoff-status" class="help" role="status" hidden></p>
+      <button id="copy" class="text-button" type="button">Скопировать сообщение</button>
+      <button id="new-request" class="text-button" type="button">Новый расчёт</button>
+    </section>
+
+    <footer>
+      <button id="privacy-open" class="text-button privacy-link" type="button">Как используются данные</button>
+      <small>FEROOM Studio · Алматы</small>
+    </footer>
+  </main>
+  <dialog id="privacy" aria-labelledby="privacy-title">
+    <h2 id="privacy-title">Как используются данные</h2>
+    <p>Калькулятор не просит имя, телефон или адрес квартиры. Площадь и тариф обрабатываются на вашем устройстве.</p>
+    <p>Для выдачи номера используется случайный технический идентификатор. Сервер получает только этот идентификатор, не содержание заявки. Сервис размещения может обрабатывать технические данные, например IP-адрес.</p>
+    <p>При выборе мессенджера вы переходите в диалог с дизайнером. Перед отправкой можете проверить текст сообщения. Переписка ведётся в выбранном мессенджере, а не в калькуляторе.</p>
+    <button class="button secondary" id="privacy-close" type="button">Закрыть</button>
+  </dialog>
+  <noscript>Для расчёта включите JavaScript в браузере.</noscript>
+</body>
+</html>
