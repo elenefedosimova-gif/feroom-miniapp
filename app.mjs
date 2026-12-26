@@ -1,5 +1,5 @@
 import {API_BASE} from './config.mjs';
-import {FS,parseArea,areaText,quote,money,newRequestId,validDraft,draftMessage,validContacts,makeLinks,sourceFrom} from './core.mjs?v=7';
+import {FS,parseArea,areaText,quote,money,newRequestId,validDraft,draftMessage,validContacts,makeLinks,sourceFrom} from './core.mjs?v=8';
 
 const $=id=>document.getElementById(id);
 const el={area:$('area'),total:$('total'),packages:$('package-options'),prepare:$('prepare'),consult:$('consult'),calc:$('calculator'),handoff:$('handoff'),notice:$('mode-notice'),err:$('request-error'),cancel:$('cancel-pending'),whatsapp:$('whatsapp'),telegram:$('telegram'),status:$('handoff-status')};
@@ -71,7 +71,7 @@ function showHandoff(){
   if(!state?.fs||(!local&&!validContacts(contacts)))return;
   const message=draftMessage(state);$('ticket').textContent=state.fs;
   const preview=$('message');preview.replaceChildren();
-  message.split('\n').slice(2).forEach((line,i)=>{
+  message.split('\n').slice(1).forEach((line,i)=>{
     if(i)preview.append('\n');
     if(line.startsWith('Здравствуйте! ')){const strong=document.createElement('strong');strong.textContent=line;preview.append(strong);}
     else preview.append(line);
