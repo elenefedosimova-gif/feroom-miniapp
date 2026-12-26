@@ -25,15 +25,15 @@ export function validDraft(d) {
 }
 export function draftMessage(d) {
   if (!validDraft(d)||!d.fs) throw Error('invalid draft');
-  const lines=[d.fs,'Здравствуйте! '+(d.kind==='consultation'?'Хотелось бы получить бесплатную консультацию.':'Интересует дизайн-проект.'),'','FEROOM Studio'];
-  if (d.kind==='quote') lines.push('Площадь: '+areaText(d.area)+' м²','Пакет: '+PACKAGES[d.package].name,'Предварительная стоимость: '+money(quote(d.area,d.package)));
+  const lines=[d.fs,'','FEROOM Studio','','Здравствуйте! '+(d.kind==='consultation'?'Хотелось бы получить бесплатную консультацию.':'Интересует дизайн-проект.')];
+  if (d.kind==='quote') lines.push('','Характеристики объекта:','площадь: '+areaText(d.area)+' м²','пакет: '+PACKAGES[d.package].name,'предварительная стоимость: '+money(quote(d.area,d.package)));
   if (d.source==='threads') lines.push('Источник: Threads');
   return lines.join('\n');
 }
 export function validContacts(c) {return c&&/^7\d{10}$/.test(c.wa||'')&&/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(c.tg||'')&&!c.tg.toLowerCase().endsWith('bot');}
 export function makeLinks(c,text) {
   if (!validContacts(c)) throw Error('invalid contacts');
-  const draft=encodeURIComponent(text);
-  return {wa:'https://wa.me/'+c.wa+'?text='+draft,tg:'https://t.me/'+c.tg+'?text='+draft};
+  const whatsappText=text.split('\n').map(line=>line.startsWith('Здравствуйте! ')?'*'+line+'*':line).join('\n');
+  return {wa:'https://wa.me/'+c.wa+'?text='+encodeURIComponent(whatsappText),tg:'https://t.me/'+c.tg+'?text='+encodeURIComponent(text)};
 }
 export function sourceFrom(search) {return new URLSearchParams(search).get('tgWebAppStartParam')==='threads'||new URLSearchParams(search).get('source')==='threads'?'threads':'direct';}
