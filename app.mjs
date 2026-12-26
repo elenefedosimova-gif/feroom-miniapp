@@ -37,6 +37,11 @@ function update(){
   el.cancel.hidden=busy||!state||!!state.fs;
 }
 function apiURL(path){const u=new URL(API_BASE);if(u.protocol!=='https:'||!u.hostname.endsWith('.workers.dev')||u.username||u.password||u.pathname!=='/'||u.search||u.hash)throw Error('config');return u.origin+path;}
+// Best-effort aggregate event only. No request ID, personal data or calculator values.
+function track(event){
+  if(local)return;
+  try{void fetch(apiURL('/api/event'),{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:event,keepalive:true,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'}).catch(()=>{});}catch{/* Analytics must never block the calculator. */}
+}
 async function request(path,options={}){
   const abort=new AbortController();const timeout=setTimeout(()=>abort.abort(),12000);
   try{
@@ -55,6 +60,7 @@ async function allocate(kind){
     state={kind,area,package:kind==='quote'?selected():null,source,requestId:newRequestId(),fs:null};persist();
   }
   if(state.kind!==kind)return;
+  track(kind);
   if(state.fs){showHandoff();return;}
   busy=true;showError('');update();
   try{
@@ -85,6 +91,7 @@ function showHandoff(){
 function openMessenger(event,channel){
   if(!state?.fs){event.preventDefault();return;}
   if(local){event.preventDefault();el.status.textContent='Демонстрация: реальный мессенджер не открывается. Используется номер '+state.fs+'.';el.status.hidden=false;return;}
+  track(channel);
   const tg=window.Telegram?.WebApp;
   // Normal links work in a browser; official Telegram methods provide the in-app transition.
   if(tg?.platform&&tg.platform!=='unknown'){
@@ -110,6 +117,7 @@ $('privacy-close').addEventListener('click',()=>{const d=$('privacy');if(d.close
 
 async function init(){
   restore();loadTelegram();update();
+  track(new URLSearchParams(location.search).get('entry')==='short'?'visit_short':'visit');
   if(local){showNotice('Демонстрационный режим · данные вымышленные, заявки не отправляются');ready=true;}
   else{
     try{const cfg=await request('/api/config');if(!validContacts(cfg.contacts))throw Error('config');contacts=cfg.contacts;ready=true;}
