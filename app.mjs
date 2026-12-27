@@ -9,6 +9,9 @@ const DEMO_STORE='feroom-miniapp-demo-counter-v1';
 let state=null, contacts=null, ready=false, busy=false, areaTouched=false;
 let demoCounter=0;
 const source=sourceFrom(location.search);
+// The link's public label is the source; no personal identifiers or referrer are collected.
+const entry=new URLSearchParams(location.search).get('entry');
+const analyticsSource=entry==='short'||entry==='threads'?'threads':entry==='instagram'?'instagram':'direct';
 const selected=()=>document.querySelector('input[name="package"]:checked')?.value;
 function showNotice(text,bad=false){el.notice.textContent=text;el.notice.classList.toggle('unavailable',bad);el.notice.hidden=false;}
 function showError(text){el.err.textContent=text;el.err.hidden=!text;}
@@ -40,7 +43,7 @@ function apiURL(path){const u=new URL(API_BASE);if(u.protocol!=='https:'||!u.hos
 // Best-effort aggregate event only. No request ID, personal data or calculator values.
 function track(event){
   if(local)return;
-  try{void fetch(apiURL('/api/event'),{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:event,keepalive:true,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'}).catch(()=>{});}catch{/* Analytics must never block the calculator. */}
+  try{void fetch(apiURL('/api/event'),{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:event+':'+analyticsSource,keepalive:true,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'}).catch(()=>{});}catch{/* Analytics must never block the calculator. */}
 }
 async function request(path,options={}){
   const abort=new AbortController();const timeout=setTimeout(()=>abort.abort(),12000);
@@ -117,7 +120,7 @@ $('privacy-close').addEventListener('click',()=>{const d=$('privacy');if(d.close
 
 async function init(){
   restore();loadTelegram();update();
-  track(new URLSearchParams(location.search).get('entry')==='short'?'visit_short':'visit');
+  track('visit');
   if(local){showNotice('Демонстрационный режим · данные вымышленные, заявки не отправляются');ready=true;}
   else{
     try{const cfg=await request('/api/config');if(!validContacts(cfg.contacts))throw Error('config');contacts=cfg.contacts;ready=true;}
